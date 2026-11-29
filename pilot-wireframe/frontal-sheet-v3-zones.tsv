@@ -1,0 +1,9 @@
+face_group	surface_role	v2_zone_context	layered_model_context
+eye_L	left periorbital band	eye_L	orbital fat and retaining-boundary ledgers
+eye_R	right periorbital band	eye_R	orbital fat and retaining-boundary ledgers
+mouth	perioral band	mouth	perioral submuscular fat and attachments
+modiolus_L	filled left pole	modiolus_L	local fibrous junction
+modiolus_R	filled right pole	modiolus_R	local fibrous junction
+nasolabial_L	left three-rail strip	nasolabial_L	nasolabial fat, medial cheek and septa
+nasolabial_R	right three-rail strip	nasolabial_R	nasolabial fat, medial cheek and septa
+cheek_transition	frontal cage connector beyond feature rims	shared transitions	superficial cheek and jowl volumes, anatomical partition open

@@ -30,6 +30,7 @@ A v3 stitch is not accepted until it has:
 
 - one connected frontal component;
 - exactly three physical aperture boundary loops: left eye, right eye, mouth;
+- an explicitly labeled external perimeter when the frontal surface is open;
 - zero nonmanifold edges;
 - bilateral symmetry on the symmetric reference geometry;
 - no inverted faces;
@@ -39,3 +40,6 @@ A v3 stitch is not accepted until it has:
 - a documented map from the connected surface to a separately chosen biomechanics volume mesh.
 
 The surface topology remains a display/control discretization unless and until a volume formulation proves otherwise.
+
+The [v3 candidate report](frontal-sheet-v3-report.md) records the implemented
+surface and the outstanding volume correspondence.
