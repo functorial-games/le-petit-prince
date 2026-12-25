@@ -3,7 +3,7 @@ name: Icky C spherical walker
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [le-petit-prince]
   workflow_dispatch:
 
 permissions:
