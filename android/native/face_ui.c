@@ -1,7 +1,11 @@
 #include "face_ui.h"
+#include "face_photo_guess.h"
 #include <math.h>
 #include <string.h>
 static double clamp(double n,double lo,double hi) {return fmax(lo,fmin(hi,n));}
+const double *face_ui_direct_activations(const FaceUI *state) {
+    return state->preset == 7 ? pilot_photo_guess_midpoint : NULL;
+}
 void face_ui_reset(FaceUI *s) {memset(s,0,sizeof(*s));s->bilateral=1;}
 void face_ui_drag(FaceUI *s,double x,double y) {s->yaw+=x*4;s->pitch=clamp(s->pitch+y*4,-1.2,1.2);}
 static void preset(FaceUI *s) {

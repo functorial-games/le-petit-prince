@@ -9,6 +9,32 @@ on:
 permissions:
   contents: read
 jobs:
+  interval-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: isomorphisms/Idric
+          ref: e9262d6d39fe7ffe3171781d8c34afd52e9a7817
+          path: .compiler
+          persist-credentials: false
+      - name: Bootstrap the pinned compiler
+        working-directory: .compiler
+        run: ./edric all
+      - name: Check evaluated interval midpoints against native preset selection
+        env:
+          IDRIS2_PREFIX: ${{ github.workspace }}/.compiler/_/bootstrap-build
+          IDRIS2_PATH: ${{ github.workspace }}/.compiler/_/libs/prelude/build/ttc:${{ github.workspace }}/.compiler/_/libs/base/build/ttc
+        run: >-
+          env CHEZ="$GITHUB_WORKSPACE/.compiler/_/.tools/bin/scheme"
+          PATH="$GITHUB_WORKSPACE/.compiler/_/.tools/bin:$PATH"
+          python3 -B pilot-expressions/compare_snapshot.py
+          "$GITHUB_WORKSPACE/.compiler/_/build/exec/idris2"
   native-pilot-face:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

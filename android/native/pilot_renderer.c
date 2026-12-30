@@ -1,6 +1,5 @@
 #include "pilot_renderer.h"
 #include "face_ui.h"
-#include "face_photo_guess.h"
 #include <GLES2/gl2.h>
 #include <math.h>
 #include <stdio.h>
@@ -45,7 +44,8 @@ bool pilot_renderer_start(int w,int h,int gles_major) {
     position_attribute=glGetAttribLocation(program,"position");color_attribute=glGetAttribLocation(program,"color");
     glGenBuffers(1,&buffer);pilot_renderer_resize(w,h);
     if(!initialized){face_ui_reset(&ui);initialized=true;}
-    return (ui.preset==7 ? face_deform(pilot_photo_guess_midpoint,&result) : face_from_controls(ui.controls,&result));
+    const double *direct = face_ui_direct_activations(&ui);
+    return direct ? face_deform(direct,&result) : face_from_controls(ui.controls,&result);
 }
 void pilot_renderer_stop(void){if(buffer)glDeleteBuffers(1,&buffer);if(program)glDeleteProgram(program);buffer=program=0;}
 void pilot_renderer_resize(int w,int h){width=w;height=h;}
@@ -149,7 +149,8 @@ void pilot_renderer_draw(void) {
     glViewport(0,0,width,height);glClearColor(.07f,.09f,.11f,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
     glEnable(GL_DEPTH_TEST);glDisable(GL_CULL_FACE);glEnable(GL_SCISSOR_TEST);
     glScissor(0,(int)(height*.37),width,(int)(height*.56));used=0;
-    bool ok=(ui.preset==7 ? face_deform(pilot_photo_guess_midpoint,&result) : face_from_controls(ui.controls,&result));
+    const double *direct = face_ui_direct_activations(&ui);
+    bool ok=direct ? face_deform(direct,&result) : face_from_controls(ui.controls,&result);
     double magnitudes[FACE_VERTICES],map_maximum=0;
     if(ok&&ui.view_mode)map_maximum=selected_control_map(magnitudes);
     if(ok) {

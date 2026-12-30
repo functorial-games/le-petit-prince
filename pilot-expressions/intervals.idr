@@ -88,6 +88,6 @@ midpointSnapshot =
 
 main : IO ()
 main =
-  case validatedGuesses of
+  case midpointSnapshot of
     Nothing => putStrLn "invalid photo-expression intervals"
-    Just gs => putStrLn ("valid interval guesses: " ++ show (length gs))
+    Just values => printLn (toList values)

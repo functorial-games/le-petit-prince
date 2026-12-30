@@ -59,6 +59,13 @@ With Idris2 installed, check the actual dependent-type construction:
 idris2 --check pilot-expressions/intervals.idr
 ```
 
+The separate interval-preview job compiles the actual source in a fresh
+directory and compares all 102 evaluated values with the native preset
+selected through seven button presses. It checks that manual editing leaves
+the preset and that reset clears the edit. A second build with a doubled
+midpoint must compile and disagree on the first activation. These comparisons
+check numerical agreement and mode changes. They do not measure likeness.
+
 The current Android native viewer still uses Beauty's generic connected mesh,
 not a finished pilot-likeness mesh. To fit the character's cheeks, eyelids,
 mustache and brow shape, compare projected landmark changes with authored
