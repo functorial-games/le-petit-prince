@@ -10,6 +10,10 @@ Current facial feature topology:
 
 ![Pilot feature topology v2](pilot-feature-topology-v2.svg)
 
+Connected frontal candidate, with the physical apertures outlined in blue:
+
+![Pilot frontal sheet v3 in front, three-quarter and profile views](pilot-frontal-sheet-v3.svg)
+
 The pictures are the primary way to inspect this work. Tables and OBJ files underneath them record the geometry and tests; they are not meant to be the human-facing entry point.
 
 This folder defines the **pilot identity surface** before it becomes a production render mesh.
@@ -123,6 +127,14 @@ Generated files:
 - `feature-topology-v2-zones.tsv`;
 - `feature-topology-v2-report.md`;
 - `stitching-plan.md`.
+
+## Connected frontal sheet v3 candidate
+
+The generator joins the seven feature zones into a symmetric surface with
+three physical aperture loops and an external sheet perimeter. Both
+mouth-corner poles retain their positions. See the
+[v3 report](frontal-sheet-v3-report.md) for which interfaces changed and the
+checks on the resulting geometry.
 
 Run all current geometry checks with:
 
